@@ -1,0 +1,241 @@
+problem_description,category
+"I cannot access any website by domain name even though my internet seems connected",DNS Issue
+"DNS resolution is failing on my workstation across all browsers",DNS Issue
+"Browser shows DNS_PROBE_FINISHED_NXDOMAIN whenever I open a URL",DNS Issue
+"I can ping 8.8.8.8 successfully but opening google.com fails to resolve",DNS Issue
+"nslookup timed out against our internal corporate DNS server",DNS Issue
+"Websites fail to load by hostname while connecting directly by IP address works",DNS Issue
+"Server IP address could not be found error appears on Chrome and Edge",DNS Issue
+"Internal intranet hostnames are not resolving even though external sites load",DNS Issue
+"A recently migrated web server still resolves to the old IP address on my PC",DNS Issue
+"Short hostnames fail to resolve because the primary DNS suffix is missing",DNS Issue
+"Domain name lookups are returning SERVFAIL from the local resolver",DNS Issue
+"Email client cannot find mail server hostname after changing ISP",DNS Issue
+"Curl fails with Could not resolve host when calling our API endpoint",DNS Issue
+"Windows reports DNS server isn't responding in network diagnostics",DNS Issue
+"Public DNS works on my phone but my laptop cannot resolve any domain names",DNS Issue
+"Split-horizon internal DNS records are failing when using 1.1.1.1 as primary DNS",DNS Issue
+"DNS cache appears stale after updating our A record in cloud DNS",DNS Issue
+"Ping works to 1.1.1.1 with low latency but ping google.com says could not find host",DNS Issue
+"Active Directory domain controller hostname cannot be resolved by client PC",DNS Issue
+"Linux machine fails apt update with Temporary failure resolving archive.ubuntu.com",DNS Issue
+"Queries to UDP port 53 are timing out before reaching the forwarder",DNS Issue
+"Remote branch users cannot resolve internal .corp.local service names",DNS Issue
+"Website loads only after flushing local DNS resolver cache temporarily",DNS Issue
+"MX and TXT record lookups return empty results from the secondary DNS server",DNS Issue
+"macOS cannot resolve local mDNS or corporate FQDN addresses on office Wi-Fi",DNS Issue
+"Applications fail with NameResolutionFailure exception when connecting to SaaS",DNS Issue
+"Forward lookup zone works for main domain but subdomain queries return NXDOMAIN",DNS Issue
+"My computer has a valid gateway IP and reaches external IPs but zero domain names resolve",DNS Issue
+"Reverse DNS PTR lookup fails for our mail relay server IP",DNS Issue
+"Docker container cannot resolve external registry hostnames due to bad resolv.conf",DNS Issue
+"My DHCP server is not assigning an IP address to client devices",DHCP Issue
+"My laptop received a 169.254 APIPA address instead of a valid LAN IP",DHCP Issue
+"Windows adapter stays stuck on Identifying and fails to obtain an IP address",DHCP Issue
+"New wireless guests cannot get IP addresses because the DHCP pool is full",DHCP Issue
+"ipconfig /renew fails with unable to contact your DHCP server request timed out",DHCP Issue
+"A duplicate IP address conflict warning popped up on two office workstations",DHCP Issue
+"Clients in VLAN 30 cannot lease IPs because ip helper-address is missing on the router",DHCP Issue
+"A rogue home router plugged into the wall jack is handing out wrong gateway IPs",DHCP Issue
+"Devices get an IP address after reboot but lose their lease and drop offline at renewal",DHCP Issue
+"DHCP scope exhaustion is preventing printers and phones from joining the subnet",DHCP Issue
+"My PC shows autoconfiguration IPv4 address 169.254.82.14 with no default gateway",DHCP Issue
+"Android phones stay stuck at Obtaining IP address on corporate Wi-Fi",DHCP Issue
+"DHCP relay agent is not forwarding Discover broadcasts across the layer 3 interface",DHCP Issue
+"Static server IP overlaps with dynamic DHCP lease range causing intermittent conflicts",DHCP Issue
+"VoIP desk phones boot up but fail to receive IP and Option 150 TFTP config",DHCP Issue
+"After switching wall ports the workstation cannot pull a new DHCP lease",DHCP Issue
+"DHCP server logs show DHCPNAK errors when laptops roam between buildings",DHCP Issue
+"Linux dhclient sends DHCPDISCOVER packets repeatedly without receiving any DHCPOFFER",DHCP Issue
+"Guest subnet leases are held for 7 days so new visitors never get an IP",DHCP Issue
+"Virtual machines bridged to the LAN fail to lease an IPv4 address automatically",DHCP Issue
+"Switch port has DHCP snooping enabled and blocks offers from the newly moved server port",DHCP Issue
+"Clients receive an IP address from DHCP but no DNS server option is included",DHCP Issue
+"Workstation has no default gateway assigned because DHCP Option 3 is misconfigured",DHCP Issue
+"IP reservations for the network printer stopped matching after NIC replacement",DHCP Issue
+"Multiple devices received the same IP address after DHCP failover sync broke",DHCP Issue
+"MAC OS shows Self-Assigned IP and cannot reach any corporate servers",DHCP Issue
+"PXE boot client times out waiting for DHCP offer during OS imaging",DHCP Issue
+"Only 200 devices can connect on the floor because the /24 DHCP scope has zero free leases",DHCP Issue
+"Newly connected IoT sensors never appear in the DHCP active leases table",DHCP Issue
+"DHCP service crashed on the Windows Server so new morning logins get 169.254 IPs",DHCP Issue
+"My computer can ping the default gateway but cannot access the internet or external IPs",Routing Issue
+"Traceroute reaches the first hop gateway and times out at every hop after it",Routing Issue
+"Branch office subnet 10.20.0.0/24 cannot reach headquarters 10.10.0.0/24",Routing Issue
+"Ping to remote network returns Reply from gateway Destination net unreachable",Routing Issue
+"Packets reach the remote server but return traffic never comes back due to missing return route",Routing Issue
+"BGP peering with our secondary ISP dropped and traffic is blackholed",Routing Issue
+"OSPF neighbor adjacency is stuck in EXSTART and remote subnets disappeared from routing table",Routing Issue
+"Host has a /16 subnet mask configured instead of /24 so it ARPs for remote IPs locally",Routing Issue
+"Default route 0.0.0.0/0 is missing from the branch router after maintenance",Routing Issue
+"Asymmetric routing causes outbound packets to take ISP A and replies to hit ISP B firewall",Routing Issue
+"Static route on core router points to the wrong next-hop gateway IP address",Routing Issue
+"TTL expired in transit error appears during traceroute indicating a routing loop",Routing Issue
+"Edge router NAT translation table is broken so private 192.168 IPs leak or drop outbound",Routing Issue
+"I can reach servers in my local subnet but traffic never leaves the default gateway",Routing Issue
+"Redundant WAN failover did not update the floating static route administrative distance",Routing Issue
+"tracert 8.8.8.8 stops immediately after 192.168.1.1 with Request timed out",Routing Issue
+"Multi-homed Linux server sends replies out the wrong NIC because of default gateway metric",Routing Issue
+"Route summarization on distribution router is overlapping and misdirecting subnet traffic",Routing Issue
+"Cloud VPC route table lacks a route back to the on-premises subnet",Routing Issue
+"Devices can ping the local router SVI but cannot reach any external IP addresses",Routing Issue
+"ICMP redirects or wrong static gateway prevent hosts from reaching the DMZ network",Routing Issue
+"Dynamic routing protocol stopped redistributing connected subnets across the WAN link",Routing Issue
+"Packets destined for 172.16.50.0/24 are looping between two core switches",Routing Issue
+"Wrong default gateway entered on static server config blocks outbound routing",Routing Issue
+"WAN router interface is up but ISP next-hop gateway is unreachable on the transit link",Routing Issue
+"Traffic to partner subnet traverses the default internet path instead of the MPLS next hop",Routing Issue
+"IPv6 traffic routes normally while IPv4 default route is absent from the routing table",Routing Issue
+"Ping to remote datacenter fails with Destination network unreachable at hop 2",Routing Issue
+"Internal subnet cannot reach internet because NAT overload ACL omitted the new VLAN range",Routing Issue
+"Subnets behind the secondary router are unreachable because no static route was added",Routing Issue
+"My computer has no internet access and cannot even ping the default gateway",Connectivity Issue
+"Ethernet cable shows Network cable unplugged even though it is plugged into the wall jack",Connectivity Issue
+"Wi-Fi says Connected no internet and ping to 192.168.1.1 times out completely",Connectivity Issue
+"Switch port LED stays amber and entered err-disabled state after port security violation",Connectivity Issue
+"Workstation loses network connection completely every few minutes with CRC input errors",Connectivity Issue
+"Ping to the local gateway fails with Transmit failed general failure",Connectivity Issue
+"Device cannot reach anything on the local LAN or internet after a physical cable move",Connectivity Issue
+"Access switch port went down due to BPDU Guard after someone connected a desktop switch",Connectivity Issue
+"NIC adapter link speed dropped to 10Mbps half duplex causing constant disconnects",Connectivity Issue
+"Users on the third floor lost all network connectivity after the access switch rebooted",Connectivity Issue
+"Destination host unreachable when pinging the default gateway on the same subnet",Connectivity Issue
+"Wireless laptop disconnects repeatedly and fails 802.1X authentication on the SSID",Connectivity Issue
+"ARP resolution for the default gateway fails with incomplete MAC entry",Connectivity Issue
+"Faulty Cat6 patch cord causes intermittent link flapping on the workstation",Connectivity Issue
+"Spanning tree topology change causes brief total LAN outage across switches",Connectivity Issue
+"Server network interface card is disabled in OS so zero traffic passes",Connectivity Issue
+"Fiber SFP transceiver on uplink switch shows no light and interface is down/down",Connectivity Issue
+"MAC address table flapping between two switch ports indicates a layer 2 switching loop",Connectivity Issue
+"Ping 127.0.0.1 works but pinging any neighbor on the same switch fails completely",Connectivity Issue
+"Laptop works on wired Ethernet but Wi-Fi adapter fails to associate with any access point",Connectivity Issue
+"Duplicate MAC address or bad transceiver prevents port from coming online",Connectivity Issue
+"Office internet went completely offline for everyone including local router access",Connectivity Issue
+"PoE access point keeps rebooting because switch power budget is exceeded",Connectivity Issue
+"Workstation shows Limited connectivity and cannot reach local file server by IP",Connectivity Issue
+"Link light on the network card is off after plugging into conference room port",Connectivity Issue
+"Switch uplink trunk went down cutting off all hosts in building B from the core",Connectivity Issue
+"Duplex mismatch between server NIC and switch port causes massive collisions and drops",Connectivity Issue
+"Ethernet port negotiated down and drops all frames under load",Connectivity Issue
+"Client cannot establish Layer 2 link to the access switch",Connectivity Issue
+"Hardware NIC driver crash leaves Windows with disconnected network status",Connectivity Issue
+"The firewall is blocking my application on TCP port 8443",Firewall Issue
+"Ping succeeds to the database server but connection to port 5432 is refused or timed out",Firewall Issue
+"Windows Defender Firewall is blocking inbound RDP port 3389 after network changed to Public",Firewall Issue
+"Users cannot access the new web app because perimeter firewall ACL denies port 443",Firewall Issue
+"Corporate proxy and SSL inspection firewall breaks API calls with untrusted certificate error",Firewall Issue
+"Host iptables rules are dropping incoming SSH traffic on port 22",Firewall Issue
+"Outbound FTP and SMTP traffic is blocked by the enterprise security policy",Firewall Issue
+"Application works locally on the server but external clients time out connecting to port 8080",Firewall Issue
+"Cloud security group rule only allows my old office IP and blocks the new subnet",Firewall Issue
+"NGFW URL filtering blocks access to developer package repositories with a 403 block page",Firewall Issue
+"ICMP ping works fine between servers yet SMB file sharing on port 445 is blocked",Firewall Issue
+"Stateful firewall drops long-lived SQL connections after idle session timeout expires",Firewall Issue
+"Test-NetConnection returns TcpTestSucceeded False for port 3306 while ping passes",Firewall Issue
+"Antivirus endpoint firewall blocks local printer discovery and LAN sharing",Firewall Issue
+"Perimeter firewall IPS signature falsely flags and drops legitimate REST API payloads",Firewall Issue
+"DMZ web server cannot initiate outbound connection to internal app server due to ACL",Firewall Issue
+"Docker container port is mapped on host but ufw firewall blocks external requests",Firewall Issue
+"Video conferencing media ports UDP 3478-3481 are blocked by strict egress firewall",Firewall Issue
+"Inbound connections to syslog UDP 514 are silently dropped by Linux firewalld",Firewall Issue
+"Deep packet inspection blocks TLS traffic for mobile app using certificate pinning",Firewall Issue
+"Security policy denies traffic from the guest network to internal printers",Firewall Issue
+"Access control list on router interface blocks TCP port 1433 SQL Server traffic",Firewall Issue
+"Client sees Connection timed out on port 9000 because firewall silently drops SYN packets",Firewall Issue
+"Windows network profile defaulted to Public so local ping and file sharing are blocked",Firewall Issue
+"Firewall logs show traffic denied by implicit deny rule at bottom of policy",Firewall Issue
+"Branch firewall blocks outbound NTP UDP 123 causing clock drift",Firewall Issue
+"Web application firewall WAF blocks form submissions with 403 Forbidden",Firewall Issue
+"NAT rule exists on firewall but security policy still blocks traffic to the VIP",Firewall Issue
+"SSH port 22 is listening on the server yet external connection hangs due to firewall drop",Firewall Issue
+"Endpoint security client blocks custom internal desktop app from binding network sockets",Firewall Issue
+"I am unable to connect to the corporate VPN from home",VPN Issue
+"VPN client stays stuck on Connecting and times out at IKE Phase 1",VPN Issue
+"VPN connects successfully but I cannot access any internal company servers",VPN Issue
+"Connecting to the VPN causes all normal internet browsing to stop working",VPN Issue
+"VPN tunnel disconnects randomly every 10 minutes while working remotely",VPN Issue
+"OpenVPN fails to establish tunnel because UDP port 1194 is blocked on hotel Wi-Fi",VPN Issue
+"IPSec site-to-site VPN tunnel between headquarters and branch is down at Phase 2",VPN Issue
+"SSH sessions and large downloads hang over VPN due to MTU fragmentation",VPN Issue
+"VPN client rejects login with certificate expired or MFA authentication failed",VPN Issue
+"Split tunneling is misconfigured so internal subnet traffic bypasses the VPN adapter",VPN Issue
+"After connecting to Cisco AnyConnect internal DNS hostnames still fail to resolve",VPN Issue
+"WireGuard handshake never completes behind double NAT on cellular hotspot",VPN Issue
+"VPN assigns a virtual IP address but route print lacks the corporate 10.0.0.0/8 route",VPN Issue
+"Remote users experience SSL VPN TLS handshake failure on port 443",VPN Issue
+"Two remote users behind the same home NAT cannot connect IPSec VPN simultaneously",VPN Issue
+"L2TP/IPSec VPN fails because UDP 500 and 4500 are filtered by the ISP",VPN Issue
+"VPN gateway pool is out of virtual IP addresses for remote employees",VPN Issue
+"Once VPN is active Teams calls freeze because full tunnel routes media through HQ",VPN Issue
+"VPN client drops traffic because virtual adapter metric is lower priority than Wi-Fi",VPN Issue
+"Pre-shared key mismatch prevents site-to-site IPSec VPN tunnel from coming up",VPN Issue
+"Remote access VPN connects but internal RDP fails because firewall blocks VPN subnet",VPN Issue
+"Packet needs to be fragmented error occurs when pinging across the IPSec VPN tunnel",VPN Issue
+"VPN daemon fails to push DNS search domains to macOS Tunnelblick client",VPN Issue
+"IKEv2 Phase 2 proxy ID subnet mismatch keeps branch VPN tunnel offline",VPN Issue
+"Users cannot reach internal Git server over VPN even though ping by IP works",VPN Issue
+"VPN client error says No response from VPN server gateway",VPN Issue
+"Dead Peer Detection DPD tears down idle VPN tunnels prematurely",VPN Issue
+"Split-DNS configuration broken when VPN client runs on Windows 11",VPN Issue
+"SSL VPN portal loads in browser but tunnel agent fails to bind virtual TAP adapter",VPN Issue
+"Site-to-site VPN drops whenever traffic spikes above tunnel encryption limit",VPN Issue
+"I cannot communicate with another device in my VLAN across two switches",VLAN Issue
+"Hosts in VLAN 10 cannot ping servers in VLAN 20 on the same core switch",VLAN Issue
+"Inter-VLAN routing is failing because the SVI interface is administratively down",VLAN Issue
+"New switch port was placed in default VLAN 1 instead of voice VLAN 50",VLAN Issue
+"802.1Q trunk port between switches is missing VLAN 40 in its allowed VLAN list",VLAN Issue
+"Native VLAN mismatch warning appears in switch logs causing erratic VLAN traffic",VLAN Issue
+"Router-on-a-stick subinterface encapsulation dot1q tag does not match switch trunk",VLAN Issue
+"Devices in VLAN 100 can ping their own gateway but cannot reach VLAN 200",VLAN Issue
+"ip routing is disabled on the Layer 3 switch so traffic cannot cross between VLANs",VLAN Issue
+"Access port is configured as trunk by mistake and drops untagged workstation frames",VLAN Issue
+"VTP pruning or manual trunk filtering removed VLAN 15 from the uplink",VLAN Issue
+"IP phones are not getting placed into the dedicated Voice VLAN via LLDP/CDP",VLAN Issue
+"Two workstations in the same VLAN on different floor switches cannot ping each other",VLAN Issue
+"Private VLAN isolated port configuration prevents peer-to-peer communication",VLAN Issue
+"VLAN database missing VLAN 80 on intermediate distribution switch breaks end-to-end path",VLAN Issue
+"Switchport mode access assigned to wrong VLAN ID puts finance PC in guest network",VLAN Issue
+"Inter-VLAN ACL blocks traffic from Engineering VLAN 30 to Lab VLAN 60",VLAN Issue
+"Tagged frames from hypervisor vSwitch are dropped because physical port is access mode",VLAN Issue
+"Mismatch between native VLAN 1 and native VLAN 99 leaks untagged traffic across trunks",VLAN Issue
+"SVI for VLAN 25 stays down/down because no active access ports or trunks carry VLAN 25",VLAN Issue
+"Servers migrated to new rack cannot reach their VLAN subnet gateway due to unallowed trunk",VLAN Issue
+"VLAN hopping or misconfigured trunk encapsulation causes dropped 802.1Q frames",VLAN Issue
+"Broadcast traffic from VLAN 10 is leaking into VLAN 1 due to native VLAN mismatch",VLAN Issue
+"ESXi host port group VLAN ID 120 cannot reach physical switch trunk",VLAN Issue
+"Layer 3 switch has valid SVIs for VLAN 10 and 20 yet ping between them fails",VLAN Issue
+"Wireless SSID mapped to VLAN 70 cannot pass traffic because AP switchport lacks VLAN 70",VLAN Issue
+"Workstation plugged into port Gi1/0/12 gets no connectivity because VLAN 45 is suspended",VLAN Issue
+"Trunk link carries VLAN 1-100 only so newly created VLAN 150 fails across buildings",VLAN Issue
+"Subinterface on firewall expects VLAN tag 200 but switch sends untagged frames",VLAN Issue
+"Same subnet hosts in separate access switches are isolated by missing trunk VLAN tag",VLAN Issue
+"My internet connection is very slow and web pages take forever to load",Performance Issue
+"Users are experiencing high latency and 15 percent packet loss on ping tests",Performance Issue
+"Video calls on Zoom and Teams are freezing and audio has severe jitter",Performance Issue
+"Ping round trip time spiked from 12ms to over 450ms during business hours",Performance Issue
+"Download speeds dropped from 500 Mbps to 5 Mbps on Wi-Fi while wired is fast",Performance Issue
+"Network becomes sluggish whenever cloud backups run and saturate the WAN uplink",Performance Issue
+"Gaming and VoIP traffic suffer high jitter and intermittent request timed out",Performance Issue
+"Wireless throughput is terrible due to 2.4 GHz channel congestion and weak RSSI",Performance Issue
+"File transfers across the LAN crawl at 1 MB/s instead of 100 MB/s",Performance Issue
+"Bufferbloat causes massive latency spikes whenever anyone uploads large files",Performance Issue
+"MTR and pathping show 20 percent packet loss starting at ISP hop 4",Performance Issue
+"Applications feel unresponsive and slow even though nothing is completely down",Performance Issue
+"Wi-Fi signal strength is weak in the conference room causing constant packet retries",Performance Issue
+"QoS is missing so bulk Windows updates choke real-time voice packets",Performance Issue
+"Slow TCP throughput over high-latency WAN link due to small TCP window size",Performance Issue
+"Latency fluctuates wildly between 20ms and 800ms on the wireless office network",Performance Issue
+"High jitter on SIP trunks causes choppy and robotic voice calls",Performance Issue
+"Packet loss occurs intermittently during peak afternoon traffic on the edge router",Performance Issue
+"Speed test shows acceptable download speed but upload is throttled to 0.5 Mbps",Performance Issue
+"High CPU utilization on the firewall causes packet drops and slow web loading",Performance Issue
+"Remote desktop screen lags heavily due to 250ms RTT and packet retransmissions",Performance Issue
+"Neighboring access points on the same channel cause severe Wi-Fi interference",Performance Issue
+"Network interface drops packets due to small ring buffer under bursty load",Performance Issue
+"Cloud sync client saturates upstream bandwidth making all web browsing laggy",Performance Issue
+"Users complain the internet feels slow and pages time out halfway through loading",Performance Issue
+"Continuous ping shows every tenth packet dropping with high variance in response time",Performance Issue
+"Throughput degrades severely over long distance WAN link with 2 percent packet loss",Performance Issue
+"Access point clients experience slow browsing when more than 30 devices associate",Performance Issue
+"Edge link saturation causes 95 percent utilization and high queuing delay",Performance Issue
+"Database queries over the network take seconds instead of milliseconds due to network jitter",Performance Issue

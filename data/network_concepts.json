@@ -1,0 +1,92 @@
+[
+  {
+    "id": "osi-model",
+    "title": "OSI Model",
+    "layer": "Layers 1–7 (Conceptual Framework)",
+    "summary": "The Open Systems Interconnection (OSI) model divides network communication into 7 standard layers: Physical (1), Data Link (2), Network (3), Transport (4), Session (5), Presentation (6), and Application (7).",
+    "why_it_matters": "NOC engineers troubleshoot bottom-up (Layer 1 cable -> Layer 2 MAC/VLAN -> Layer 3 IP/Routing -> Layer 4 TCP/UDP ports -> Layer 7 DNS/HTTP) to quickly isolate where traffic breaks.",
+    "practical_example": "If `ping 8.8.8.8` works (Layers 1–3 healthy) but `https://google.com` fails due to DNS, the fault is isolated to Layer 7 (Application/DNS) rather than physical cabling.",
+    "keywords": ["osi", "7 layers", "layer 1", "layer 2", "layer 3", "layer 4", "layer 7", "model"]
+  },
+  {
+    "id": "tcp-ip-model",
+    "title": "TCP/IP Model",
+    "layer": "4-Layer Internet Architecture",
+    "summary": "The TCP/IP (DoD) model is the practical protocol suite powering the modern internet, organized into 4 layers: Network Access (Link), Internet (IP), Transport (TCP/UDP), and Application.",
+    "why_it_matters": "Understanding TCP vs. UDP helps diagnose why ping (ICMP) or DNS (UDP 53) behaves differently from HTTPS/SSH (TCP) sessions.",
+    "practical_example": "TCP performs a 3-way handshake (`SYN`, `SYN-ACK`, `ACK`) for reliable delivery (HTTPS, SSH), while UDP sends datagrams without handshake overhead for low-latency traffic (DNS queries, VoIP, video).",
+    "keywords": ["tcp/ip", "tcp", "udp", "handshake", "transport", "icmp", "difference between tcp and udp"]
+  },
+  {
+    "id": "dns",
+    "title": "DNS (Domain Name System)",
+    "layer": "Layer 7 (Application)",
+    "summary": "DNS translates human-friendly domain names (like `api.example.com`) into numerical IP addresses (like `93.184.216.34`) using UDP/TCP port 53.",
+    "why_it_matters": "DNS failures often look like 'the internet is down' to users even when IP connectivity and routing are completely healthy.",
+    "practical_example": "If you can ping `8.8.8.8` and your default gateway, but opening `google.com` returns `DNS_PROBE_FINISHED_NXDOMAIN`, the issue is DNS resolution—verified with `nslookup google.com`.",
+    "keywords": ["dns", "domain", "nslookup", "resolve", "port 53", "nxdomain", "name resolution"]
+  },
+  {
+    "id": "dhcp",
+    "title": "DHCP (Dynamic Host Configuration Protocol)",
+    "layer": "Layer 7 over UDP 67/68",
+    "summary": "DHCP automatically leases IPv4/IPv6 addresses, subnet masks, default gateways, and DNS server addresses to devices using the 4-step DORA broadcast flow (Discover, Offer, Request, Acknowledge).",
+    "why_it_matters": "Without DHCP (or static IP config), a device falls back to an APIPA address (`169.254.x.x`) and cannot reach remote networks.",
+    "practical_example": "When a laptop joins office Wi-Fi and receives `169.254.42.19` with no gateway, DHCP Discover broadcasts are not reaching a DHCP server—often due to an exhausted lease pool or missing `ip helper-address`.",
+    "keywords": ["dhcp", "ip address", "lease", "apipa", "169.254", "dora", "relay", "helper"]
+  },
+  {
+    "id": "nat",
+    "title": "NAT (Network Address Translation)",
+    "layer": "Layer 3 / Layer 4 (Edge Router/Firewall)",
+    "summary": "NAT translates private internal IPv4 addresses (RFC 1918: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) into routable public IP addresses when crossing an internet edge router.",
+    "why_it_matters": "Private IPs are non-routable on the public internet. If your gateway is reachable (`ping 192.168.1.1` works) but external traffic fails, broken NAT/PAT is a common culprit.",
+    "practical_example": "Port Address Translation (PAT / NAT Overload) maps hundreds of office devices (`192.168.1.x`) to one public IP (`203.0.113.10`) using unique source ports.",
+    "keywords": ["nat", "pat", "private ip", "public ip", "translation", "rfc 1918", "gateway reachable"]
+  },
+  {
+    "id": "vlan",
+    "title": "VLAN (Virtual Local Area Network)",
+    "layer": "Layer 2 (IEEE 802.1Q)",
+    "summary": "A VLAN logically segments a physical switch into isolated Layer 2 broadcast domains so departments (e.g., Finance, Guest Wi-Fi, VoIP) remain separated even on shared hardware.",
+    "why_it_matters": "Devices in different VLANs cannot talk directly at Layer 2—they require a Layer 3 router or SVI—and trunks between switches must explicitly allow each VLAN ID.",
+    "practical_example": "If PC-A in VLAN 10 (`10.0.10.5`) cannot reach PC-B in VLAN 20 (`10.0.20.5`), verify that the switch's Layer 3 SVI interfaces and inter-VLAN routing (`ip routing`) are active.",
+    "keywords": ["vlan", "802.1q", "trunk", "access port", "broadcast domain", "inter-vlan", "svi"]
+  },
+  {
+    "id": "routing",
+    "title": "Routing",
+    "layer": "Layer 3 (Network)",
+    "summary": "Routing forwards IP packets across different subnets and networks by consulting a routing table (connected, static, or dynamic routes like OSPF/BGP) to choose the best next-hop gateway.",
+    "why_it_matters": "If a router lacks a route to a remote subnet—or lacks a return route back—packets are dropped with `Destination net unreachable` or silent timeouts.",
+    "practical_example": "Running `tracert 8.8.8.8` shows Hop 1 (`192.168.1.1`) responding while Hop 2+ time out, pointing to a missing default route (`0.0.0.0/0`) or upstream ISP routing break.",
+    "keywords": ["routing", "router", "subnet", "default gateway", "traceroute", "tracert", "next hop", "layer 3"]
+  },
+  {
+    "id": "switching",
+    "title": "Switching",
+    "layer": "Layer 2 (Data Link)",
+    "summary": "Switches forward Ethernet frames within the same local subnet/VLAN using a MAC address table learned dynamically from incoming frame source MAC addresses.",
+    "why_it_matters": "Layer 2 switching handles local communication (`Layer 2`) via MAC addresses, whereas `Layer 3` routing forwards packets between subnets via IP addresses.",
+    "practical_example": "If a workstation link light stays amber or goes `err-disabled`, Spanning Tree (STP) BPDU Guard or Port Security may have shut the port down to protect the LAN from loops.",
+    "keywords": ["switching", "switch", "mac address", "arp", "stp", "spanning tree", "layer 2", "layer 2 and layer 3"]
+  },
+  {
+    "id": "firewalls",
+    "title": "Firewalls",
+    "layer": "Layers 3–7 (Security Enforcement)",
+    "summary": "A firewall inspects incoming and outgoing packets against ordered security rules (5-tuple: source IP, destination IP, protocol, source/destination ports, and application state) to allow or drop traffic.",
+    "why_it_matters": "Stateful firewalls track active connections; asymmetric routing or restrictive port rules can block an application even when ICMP ping succeeds.",
+    "practical_example": "A database client can `ping 10.20.30.40` successfully, yet fails on TCP port `5432` because a host or perimeter firewall drops non-allowlisted TCP ports.",
+    "keywords": ["firewall", "acl", "port", "rule", "stateful", "dpi", "block", "traffic", "how does a firewall"]
+  },
+  {
+    "id": "vpn",
+    "title": "VPN (Virtual Private Network)",
+    "layer": "Encrypted Tunnel (IPSec / SSL-TLS)",
+    "summary": "A VPN creates an encrypted virtual tunnel over an untrusted public network (like the internet) so remote users or branch offices securely access private internal resources.",
+    "why_it_matters": "VPN troubleshooting spans three stages: base internet reachability, tunnel handshake/authentication (ports UDP 500/4500 or TCP 443), and post-connect routing/DNS/MTU.",
+    "practical_example": "When a VPN connects cleanly yet internal apps fail by name, split-tunnel DNS settings may still be sending internal queries to the user's home ISP DNS instead of the corporate resolver.",
+    "keywords": ["vpn", "ipsec", "ssl vpn", "tunnel", "split tunnel", "mtu", "handshake", "remote access"]
+  }
+]
